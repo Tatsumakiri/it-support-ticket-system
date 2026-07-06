@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: it_support_ticket_db
+    environment:
+      POSTGRES_USER: support_user
+      POSTGRES_PASSWORD: support_password
+      POSTGRES_DB: ticket_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
